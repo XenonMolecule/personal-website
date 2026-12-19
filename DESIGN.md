@@ -102,6 +102,8 @@ Layout locked 2026-12-17 from the layout sandbox (https://claude.ai/artifact/JEW
 - The first check (2026-12-19) found six 2026 papers that are on Semantic Scholar but not on the site: Reflections and New Directions for Human-Centered LLMs, Efficient Test-Time Adaptation through Human-Agent Interaction, Generative Curation Yields Bigger and Better Data for Pretraining LLMs, Whose Knowledge Counts? (CHI 2026), To Lie or Not to Lie? (ACL 2026), and Memory-Aware Reward Modeling. It also found one paper that isn't his: "Traceability – A vision for now and tomorrow" (INCOSE 2024). None of them has been added.
 - Preview: draft pull request #1 builds a Netlify deploy preview. Redirects, files, counts and the footer were checked on it.
 
+- SEO (2026-12-19): `robots.txt` and `/sitemap.xml`; the photo as the link-preview image (`og:image`); a schema.org Person record (name, Stanford, Georgia Tech, and the Scholar, GitHub and Twitter links as `sameAs`); the name in the top bar is the homepage's `h1` (looks the same); a 96px favicon (Google wants multiples of 48px) and `/favicon.ico`; the netlify.app address redirects to michryan.com. The 404 page stays `noindex`, and Netlify already marks deploy previews `noindex`. Page title "Michael Ryan · Stanford" and search snippet "Stanford PhD student and Knight-Hennessy Scholar working on open-source, human-centered AI. Core contributor to DSPy and the Marin Project." (Michael approved, 2026-12-19); both live in `site/src/data/site.ts`.
+
 ## Still open
 
 - [ ] Clean up the Semantic Scholar profiles (claim 2346983543, move papers into it, take EnronQA out of 2282598077), then trim `papers.config.json` to the one profile (2282598077 is already out of it)

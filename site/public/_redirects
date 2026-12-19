@@ -1,3 +1,10 @@
+# The netlify.app address shows the same site; send it to the real domain so search
+# engines see one site. (Deploy previews use other addresses and aren't affected.)
+https://vermillion-otter-b46188.netlify.app/*  https://michryan.com/:splat  301!
+
+# Browsers ask for /favicon.ico by default.
+/favicon.ico          /favicon-96.png  200
+
 # Old Hugo pages. Files that still exist (PDFs, slides, posters, cite.bib under
 # /publication/<slug>/, and /uploads/) are served first, so these never hide them.
 /publication/*        /#publications  301

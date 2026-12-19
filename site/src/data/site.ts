@@ -2,10 +2,12 @@
 
 export const SITE = {
   name: 'Michael Ryan',
+  // The browser tab and search-result title; "Stanford" tells this Michael Ryan apart from the others.
+  title: 'Michael Ryan · Stanford',
   url: 'https://michryan.com',
-  // First sentence of the bio, used for search results and link previews.
+  // The snippet under the title in search results, and the text in link previews (aim for under ~155 characters).
   description:
-    "Hi, I'm Michael Ryan and I'm a PhD student and Knight-Hennessy scholar studying Artificial Intelligence at Stanford University.",
+    'Stanford PhD student and Knight-Hennessy Scholar working on open-source, human-centered AI. Core contributor to DSPy and the Marin Project.',
 };
 
 // The row at the end of the bio. The footer repeats all but the CV.

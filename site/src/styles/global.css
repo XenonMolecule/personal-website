@@ -24,6 +24,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:700;color:var(--head);margin:0;lin
 .top{border-bottom:1px solid var(--rule);box-shadow:0 1px 8px var(--shade)}
 .topin{display:flex;align-items:baseline;justify-content:space-between;gap:10px 24px;flex-wrap:wrap;min-height:56px;align-content:center;padding:14px 0 6px}
 .brand{font-family:var(--serif);font-size:30px;color:var(--head);line-height:1.1}
+.brandh{margin:0;font:inherit;color:inherit}
 .brand:hover{text-decoration:none}
 .navbox{display:flex;align-items:center;gap:6px 18px;margin-left:auto;flex-wrap:wrap;justify-content:flex-end}
 .nav{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:16.5px}
@@ -214,6 +215,7 @@ html:not(.js) .tpm,html:not(.js) .dl{display:none}
 @media(max-width:640px){
   .topin{flex-direction:row;flex-wrap:wrap;justify-content:space-between;align-items:center;text-align:left;padding:12px 0}
   .brand{font-size:26px;margin-right:auto}
+  .brandh{margin-right:auto}
   .js .navbox{display:contents}
   .js .menubtn{display:grid}
   .js .nav{order:10;flex-basis:100%;display:none;flex-direction:column;gap:0;font-size:17px;border-top:1px solid var(--rule);margin-top:2px}

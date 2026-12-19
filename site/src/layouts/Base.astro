@@ -10,11 +10,32 @@ import '../styles/global.css';
 import Sprite from '../components/Sprite.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import { SITE } from '../data/site';
+import { getImage } from 'astro:assets';
+import photo from '../assets/photo.jpg';
+import { SITE, CONTACT } from '../data/site';
 
 interface Props { title?: string; description?: string; noindex?: boolean }
-const { title = SITE.name, description = SITE.description, noindex = false } = Astro.props;
+const { title = SITE.title, description = SITE.description, noindex = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
+// Link previews and search engines: the photo as the preview image, and a schema.org Person
+// record that ties the site to Michael's other profiles (the links under the bio).
+const og = await getImage({ src: photo, width: 567, height: 567, format: 'jpg' });
+const ogImage = new URL(og.src, Astro.site).href;
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: SITE.name,
+  alternateName: 'Michael J. Ryan',
+  url: SITE.url + '/',
+  image: ogImage,
+  jobTitle: 'PhD Student',
+  affiliation: { '@type': 'CollegeOrUniversity', name: 'Stanford University' },
+  alumniOf: [
+    { '@type': 'CollegeOrUniversity', name: 'Stanford University' },
+    { '@type': 'CollegeOrUniversity', name: 'Georgia Institute of Technology' },
+  ],
+  sameAs: CONTACT.map((c) => c.href).filter((h) => h.startsWith('https://')),
+};
 ---
 <!doctype html>
 <html lang="en">
@@ -29,14 +50,21 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
 <meta property="og:title" content={title}>
 <meta property="og:description" content={description}>
 <meta property="og:url" content={canonical}>
+<meta property="og:site_name" content={SITE.name}>
+<meta property="og:image" content={ogImage}>
+<meta property="og:image:width" content="567">
+<meta property="og:image:height" content="567">
+<meta property="og:image:alt" content={`Photo of ${SITE.name}`}>
 <meta name="twitter:card" content="summary">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">
+{!noindex && <script type="application/ld+json" set:html={JSON.stringify(person)} />}
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <script is:inline>document.documentElement.classList.add('js')</script>
 </head>
 <body>
 <Sprite />
-<Header />
+<Header nameAsH1={!noindex} />
 <main class="wrap site">
 <slot />
 <Footer />
