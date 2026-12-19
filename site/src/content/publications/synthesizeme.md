@@ -14,7 +14,6 @@ venueShort: ACL
 venueFull: 63rd Annual Meeting of the Association for Computational Linguistics
 topics:
 - Human Centered
-featured: true
 figure: synthesizeme.png
 links:
 - label: PDF
