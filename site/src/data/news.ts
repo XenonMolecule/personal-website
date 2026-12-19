@@ -11,6 +11,10 @@ export type NewsItem = { date: string; text: string; placeholder?: boolean };
 
 export const NEWS: NewsItem[] = [
   {
+    date: 'Sep 2026',
+    text: 'Excited to teach [CS329Z: Engineering AI Agents](https://cs329z.stanford.edu/), a new Stanford course I co-created, alongside Diyi Yang and John Yang! The lectures are [on YouTube](https://www.youtube.com/playlist?list=PLPRcF5HR02_U).',
+  },
+  {
     date: 'May 2026',
     text: 'Honored to be named a [Knight-Hennessy Scholar](https://undergraduate.gatech.edu/georgia-tech-alumnus-receives-prestigious-knight-hennessy-scholarship/)!',
   },
