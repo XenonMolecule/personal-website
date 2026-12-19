@@ -1,0 +1,15 @@
+---
+import { NEWS } from '../data/news';
+import { mdLinks, realOnly } from '../lib/util';
+const items = realOnly('News', NEWS);
+const SHOW = 5;
+---
+{items.length > 0 && (
+<section class="sec" id="news" aria-labelledby="h-news"><div class="sechead"><h2 id="h-news">News</h2></div>
+<div class="prose"><ul class="news">
+{items.map((n, i) => <li class={i >= SHOW ? 'hide' : undefined}><time>{n.date}</time> <span set:html={mdLinks(n.text)} /></li>)}
+</ul>
+{items.length > SHOW && <div class="mrow"><button class="more" id="news-more" type="button" aria-expanded="false">Older news</button></div>}
+</div>
+</section>
+)}

@@ -1,0 +1,13 @@
+---
+import { Image } from 'astro:assets';
+import { Content as Bio } from '../data/bio.md';
+import photo from '../assets/photo.jpg';
+import { CONTACT } from '../data/site';
+---
+<div class="hero">
+<div class="bio prose">
+<Bio />
+<div class="lbio">{CONTACT.map((c) => <a href={c.href} title={c.title}><svg class="ic" aria-hidden="true"><use href={`#${c.icon}`}/></svg><span>{c.label}</span></a>)}</div>
+</div>
+<div class="me"><Image src={photo} alt="Photo of Michael Ryan" widths={[300, 420, 567]} sizes="(max-width: 640px) 290px, 380px" loading="eager" fetchpriority="high" /></div>
+</div>

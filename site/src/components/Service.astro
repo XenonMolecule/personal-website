@@ -1,0 +1,26 @@
+---
+import { ROLES, OTHER_SERVICE, MENTORING } from '../data/service';
+import { SHOW_MENTORING } from '../data/site';
+const mentoring = SHOW_MENTORING && MENTORING.length > 0;
+const any = ROLES.length + OTHER_SERVICE.length > 0;
+---
+{(any || mentoring) && (
+<section class="sec" id="service" aria-labelledby="h-svc"><div class="sechead"><h2 id="h-svc">{mentoring ? 'Service & Mentoring' : 'Service'}</h2></div>
+<div class="sbody">
+{mentoring ? (
+  <div class="svc-two">
+    <div><h3 class="sub3">Service</h3>
+      {ROLES.map(([r, v]) => <p class="ln"><b>{r}:</b>{v.join(', ')}</p>)}
+      {OTHER_SERVICE.map(([d, y]) => <p class="ln">{d}, {y}</p>)}
+    </div>
+    <div><h3 class="sub3">Mentoring</h3><ul class="items svc">{MENTORING.map(([n, d]) => <li class="it"><span class="itn">{n}</span><span class="itd">, {d}</span></li>)}</ul></div>
+  </div>
+) : (
+  <div class="svcl">
+    {ROLES.map(([r, v]) => <p class="ln"><b>{r}:</b>{v.join(', ')}</p>)}
+    {OTHER_SERVICE.map(([d, y]) => <p class="ln">{d}, {y}</p>)}
+  </div>
+)}
+</div>
+</section>
+)}

@@ -1,0 +1,9 @@
+---
+import { CONTACT } from '../data/site';
+import { lastUpdated } from '../lib/util';
+const icons = CONTACT.filter((c) => c.label !== 'CV');
+---
+<footer class="foot"><div class="fin">
+<span>Last updated {lastUpdated()}</span>
+<span class="ficons">{icons.map((c) => <a href={c.href} title={c.title} aria-label={c.title}><svg class="ic" aria-hidden="true"><use href={`#${c.icon}`}/></svg></a>)}</span>
+</div></footer>
