@@ -87,7 +87,7 @@ Layout locked 2026-12-17 from the layout sandbox (https://claude.ai/artifact/JEW
 - **News was drafted by Claude at Michael's request** ("Simply releasing a paper is not always news"), only from facts in the June 2026 CV and the site's files. No "Released X" entries. The first draft had 19 entries; Michael found it "wayyy too cluttered" (2026-12-19), so it is now 10 one-line entries: milestones, acceptances and awards only. Left out: press coverage (BBC, Stanford HAI, VentureBeat, MarkTechPost, the SAIL blog), the Digitalist Papers talk (it's in Talks), finishing the MS, fellowship names, advisor links and the Snowflake link. Michael also cut the DSPy line: starting on DSPy isn't news (2026-12-19). Still waiting for Michael's review. Months added for the 2026 entries (2026-12-19): Knight-Hennessy May 2026 (the cohort was announced May 12, 2026), ICLR and EACL 2026 Jan 2026 (decisions came out Jan 22 and Jan 3). Same day, Michael found the clipped style weird ("Research internship at Snowflake."), so every entry was rewritten the way PhD students' news usually reads (looked at owenqueen.com, calebziems.com and rosewang2008.github.io): full first-person sentences, "our" papers, the venue and city, exclamation marks only on the big moments, no emoji. CS329Z added as the newest entry (Sep 2026, the first lecture was Sep 23), at Michael's request; News now has 11 entries.
 - Publications were migrated with every fix listed under Requirements: CV venues and years, ReadMe++'s EMNLP title, GEPA's rebuilt BibTeX (also corrected in `/publication/gepa/cite.bib`), and the CV's award wording ("Best Social Impact Paper Award", "Outstanding Paper Honorable Mention"). Equal-contribution marks were added to Mind the Gap and AudioJudge, following the CV. AutoMetrics and CooperBench were added, with authors, links and BibTeX taken from their arXiv pages.
 - Course names follow the CV ("CS221: Artificial Intelligence Principles and Techniques", "CS3600: Introduction to Artificial Intelligence").
-- The bio is the sandbox version: the first paragraph of the current bio, plus its "Previously…" sentence. The research-interest sentence with links [1]–[5] and the CV/resume line are left out, as they were in the sandbox.
+- The bio is the sandbox version: the first paragraph of the current bio, plus its "Previously…" sentence. The research-interest sentence with links [1]–[5] and the CV/resume line are left out, as they were in the sandbox. Michael rewrote the bio on 2026-12-19 (three paragraphs, with Atlantic-CC, and "co-led the MIPROv2 prompt optimizer and contributed to GEPA"); Claude only filled in the Atlantic-CC, MIPROv2 and GEPA links.
 - "Last updated" in the footer is the month of the latest git commit.
 - The Open Source Selected / All switch appears once an entry is marked `selected: false`; until then there is nothing for All to add, so there is no switch. Michael agreed on 2026-12-19, after first reading the missing switch on the preview as broken. With no JavaScript, every entry shows.
 - Old addresses: `/uploads/cv.pdf`, `/uploads/resume.pdf` and `/uploads/SOP.pdf` stay where they are. Every file from the old publication pages stays at `/publication/<paper>/<file>`. The old page addresses redirect to the matching homepage section.
@@ -110,11 +110,11 @@ Layout locked 2026-12-17 from the layout sandbox (https://claude.ai/artifact/JEW
 - [ ] Michael reviews the rewritten News entries
 - [x] AutoMetrics topic: Open Source (Michael, 2026-12-19: it's open source)
 - [ ] Topic for CooperBench (none yet, so a topic filter hides it)
-- [ ] Abstracts for AutoMetrics and CooperBench (no Abstract link until they're added)
+- [x] Abstracts for AutoMetrics and CooperBench, taken from their arXiv pages (2026-12-19)
 - [ ] DSPy's [Paper] link in Open Source goes to the MIPRO paper; change it if the original DSPy paper or dspy.ai fits better
 - [ ] DiVA's Video link still points to a post on X
 - [ ] The CV's AudioJudge link points to GEPA's arXiv page (arXiv 2507.19457); the site uses AudioJudge's own (2507.12705)
-- [ ] Mind the Gap and DiVA list "Ella Li"; their BibTeX says "Minzhi Li"
+- [x] "Ella Li" stays on the site for Mind the Gap and DiVA: her official name is Minzhi Li (kept in the BibTeX) but she goes by Ella (Michael, 2026-12-19)
 - [ ] Minor details Michael is listing
 - [ ] Favicon (the old "M" icon is used for now), and the link preview image for social shares
 - [ ] Which photo (the current avatar is used for now)
