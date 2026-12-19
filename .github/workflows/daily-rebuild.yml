@@ -1,0 +1,20 @@
+name: Daily rebuild
+
+# Rebuilds the site on Netlify once a day so GitHub stars and Hugging Face likes stay fresh.
+# Needs a Netlify build hook URL saved as the repository secret NETLIFY_BUILD_HOOK.
+# Scheduled runs only start once this file is on the default branch.
+on:
+  schedule:
+    - cron: '17 9 * * *'
+  workflow_dispatch:
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger a Netlify build
+        env:
+          HOOK: ${{ secrets.NETLIFY_BUILD_HOOK }}
+        run: |
+          if [ -z "$HOOK" ]; then echo "NETLIFY_BUILD_HOOK is not set; nothing to do."; exit 0; fi
+          curl -fsS -X POST -d '{}' "$HOOK"

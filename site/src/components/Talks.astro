@@ -1,0 +1,32 @@
+---
+import { TALKS } from '../data/talks';
+import { realOnly } from '../lib/util';
+
+const MON: Record<string, number> = { Jan: 1, Feb: 2, Mar: 3, Apr: 4, May: 5, Jun: 6, Jul: 7, Aug: 8, Sep: 9, Oct: 10, Nov: 11, Dec: 12 };
+const key = (d: string) => { const [m, y] = d.split(' '); return y ? Number(y) * 100 + (MON[m] ?? 0) : Number(m) * 100; };
+const talks = [...realOnly('Talks', TALKS)].sort((a, b) => Math.max(...b.places.map((p) => key(p[0]))) - Math.max(...a.places.map((p) => key(p[0]))));
+const FOLD = 3; // places shown before "+N more"
+const SHOW = 3; // talks shown before More
+// "Name: subtitle" -> on phones only the part before the colon shows
+const split = (x: string) => { const k = x.indexOf(': '); return k < 0 ? [x, ''] : [x.slice(0, k), x.slice(k)]; };
+---
+{talks.length > 0 && (
+<section class="sec" id="talks" aria-labelledby="h-talks"><div class="sechead"><h2 id="h-talks">Talks</h2></div>
+<div class="sbody"><div class="tbox"><ul class="items tlist">
+{talks.map((t, i) => {
+  const n = t.places.length < 2 ? 1 : FOLD;
+  const rest = t.places.length - n;
+  return (<li class={`it tgrp${i >= SHOW ? ' hide' : ''}`}>
+    <div class="itn">{t.title}{t.slides && <span class="pl"><a href={t.slides}><span class="lab">Slides</span></a></span>}</div>
+    <div class="itd">{t.places.map(([d, x], j) => {
+      const last = j === t.places.length - 1;
+      const [a, b] = split(x);
+      return (<span class={`tp${j >= n ? ' tx' : ''}`}><span class="pn">{a}{b && <span class="pnb">{b}</span>}</span>, <span class="nw">{d}</span>{(!last || rest > 0) && <span class={`dot${last ? ' dl' : ''}`} aria-hidden="true"><span>·</span> </span>}</span>);
+    })}{rest > 0 && <button type="button" class="tpm" data-rest={rest} aria-expanded="false">+{rest} more</button>}</div>
+  </li>);
+})}
+</ul>
+{talks.length > SHOW && <button class="more" id="talks-more" type="button" aria-expanded="false">More</button>}
+</div></div>
+</section>
+)}

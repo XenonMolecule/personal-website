@@ -1,0 +1,16 @@
+---
+import { TEACHING } from '../data/teaching';
+import { realOnly } from '../lib/util';
+const courses = realOnly('Teaching', TEACHING);
+---
+{courses.length > 0 && (
+<section class="sec" id="teaching" aria-labelledby="h-teach"><div class="sechead"><h2 id="h-teach">Teaching</h2></div>
+<div class="sbody"><ul class="items">
+{courses.map((c) => (<li class="it">
+  <div class="itn">{c.url ? <a href={c.url}>{c.code}: {c.name}</a> : <span>{c.code}: {c.name}</span>}<span class="sch">{c.school}</span></div>
+  <div class="itd">{c.runs.join(' · ')}</div>
+  {c.links && c.links.length > 0 && <span class="pl">{c.links.map((l) => <a href={l.url}><span class="lab">{l.label}</span></a>)}</span>}
+</li>))}
+</ul></div>
+</section>
+)}

@@ -1,0 +1,51 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import { SOFTWARE, DATASETS, type Project } from '../data/opensource';
+import { githubStars, hfLikes } from '../lib/stats';
+import { fmtN, realOnly } from '../lib/util';
+
+const logos = import.meta.glob<{ default: ImageMetadata }>('../assets/logos/*', { eager: true });
+const logo = (f: string) => {
+  const m = logos[`../assets/logos/${f}`];
+  if (!m) throw new Error(`Open Source: logo ${f} not found in src/assets/logos/`);
+  return m.default;
+};
+type Row = Project & { stars?: number; likes?: number };
+const withStats = (list: Project[]): Promise<Row[]> =>
+  Promise.all(list.map(async (p) => ({ ...p, stars: p.repo ? await githubStars(p.repo) : undefined, likes: p.hf ? await hfLikes(p.hf) : undefined })));
+const groups = [
+  { title: 'Software', items: await withStats(realOnly('Software', SOFTWARE)) },
+  { title: 'Datasets', items: await withStats(realOnly('Datasets', DATASETS)) },
+].filter((g) => g.items.length);
+const all = groups.flatMap((g) => g.items);
+const hasSwitch = all.some((p) => p.selected === false);
+---
+{all.length > 0 && (
+<section class={`sec${hasSwitch ? ' os-sel' : ''}`} id="open-source" aria-labelledby="h-os"><div class="sechead"><h2 id="h-os">Open Source</h2>
+{hasSwitch && <div class="tabs" role="group" aria-label="Which projects"><button type="button" class="tab" data-osv="sel" aria-pressed="true">Selected</button><button type="button" class="tab" data-osv="all" aria-pressed="false">All</button></div>}</div>
+<div class="sbody">
+{groups.map((g) => {
+  const marks = g.items.some((p) => p.mark);
+  return (<Fragment>
+  {groups.length > 1 && <h3 class="sub3">{g.title}</h3>}
+  <ul class={`items sw-cards${marks ? ' marks' : ''}`}>
+  {g.items.map((p) => {
+    const hasStats = typeof p.stars === 'number' || typeof p.likes === 'number';
+    return (<li class="it" data-unsel={p.selected === false ? '' : undefined}>
+      <div class={`itn${hasStats ? ' st' : ''}`}>
+        {marks && p.mark && <span class="mark"><Image src={logo(p.mark)} alt="" width={24} height={24} densities={[1, 2]} /></span>}
+        <a href={p.links[0]?.url}>{p.name}</a>
+        {hasStats && <span class="stats">
+          {typeof p.stars === 'number' && <span class="stc" title="GitHub stars"><svg aria-hidden="true"><use href="#i-star"/></svg>{fmtN(p.stars)}<span class="sr"> GitHub stars</span></span>}
+          {typeof p.likes === 'number' && <span class="stc" title="Hugging Face likes"><svg aria-hidden="true"><use href="#i-heart"/></svg>{fmtN(p.likes)}<span class="sr"> Hugging Face likes</span></span>}
+        </span>}
+      </div>
+      <div class="lrow"><span class="pl">{p.links.map((l) => <a href={l.url}><span class="lab">{l.label}</span></a>)}</span></div>
+    </li>);
+  })}
+  </ul></Fragment>);
+})}
+</div>
+</section>
+)}
