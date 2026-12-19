@@ -12,8 +12,10 @@ const logo = (f: string) => {
   return m.default;
 };
 type Row = Project & { stars?: number; likes?: number };
+// A count of zero says nothing, so it is left off like a failed fetch.
+const nonzero = (n?: number) => (n ? n : undefined);
 const withStats = (list: Project[]): Promise<Row[]> =>
-  Promise.all(list.map(async (p) => ({ ...p, stars: p.repo ? await githubStars(p.repo) : undefined, likes: p.hf ? await hfLikes(p.hf) : undefined })));
+  Promise.all(list.map(async (p) => ({ ...p, stars: nonzero(p.repo ? await githubStars(p.repo) : undefined), likes: nonzero(p.hf ? await hfLikes(p.hf) : undefined) })));
 const groups = [
   { title: 'Software', items: await withStats(realOnly('Software', SOFTWARE)) },
   { title: 'Datasets', items: await withStats(realOnly('Datasets', DATASETS)) },

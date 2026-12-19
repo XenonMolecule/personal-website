@@ -21,7 +21,7 @@ export const SOFTWARE: Project[] = [
     name: 'DSPy',
     repo: 'stanfordnlp/dspy',
     mark: 'dspy-mark.png',
-    links: [gh('stanfordnlp/dspy'), { label: 'Paper', url: 'https://aclanthology.org/2024.emnlp-main.525/' }],
+    links: [gh('stanfordnlp/dspy'), { label: 'Website', url: 'https://dspy.ai' }, { label: 'Paper', url: 'https://aclanthology.org/2024.emnlp-main.525/' }],
   },
   {
     name: 'Marin',
@@ -41,6 +41,18 @@ export const SOFTWARE: Project[] = [
     selected: false,
     links: [gh('SALT-NLP/AutoMetrics'), { label: 'Paper', url: 'https://arxiv.org/abs/2512.17267' }],
   },
+  {
+    name: 'AudioJudge',
+    repo: 'Woodygan/AudioJudge',
+    selected: false,
+    links: [gh('Woodygan/AudioJudge'), { label: 'PyPI', url: 'https://pypi.org/project/audiojudge/' }, { label: 'Paper', url: 'https://arxiv.org/abs/2507.12705' }],
+  },
+  {
+    name: 'Talk Arena',
+    repo: 'SALT-NLP/talk-arena',
+    selected: false,
+    links: [gh('SALT-NLP/talk-arena'), { label: 'Website', url: 'https://talkarena.org' }, { label: 'Paper', url: 'https://aclanthology.org/2025.acl-long.428/' }],
+  },
 ];
 
 export const DATASETS: Project[] = [
@@ -50,6 +62,11 @@ export const DATASETS: Project[] = [
     hf: 'commoncrawl/atlantic-cc-v1.0',
     mark: 'atlantic-cc-mark.png',
     links: [gh('marin-community/atlantic-cc'), hf('commoncrawl/atlantic-cc-v1.0'), { label: 'Paper', url: 'https://arxiv.org/abs/2612.02061' }],
+  },
+  {
+    name: 'EnronQA',
+    hf: 'MichaelR207/enron_qa_0922',
+    links: [hf('MichaelR207/enron_qa_0922'), { label: 'Paper', url: 'https://arxiv.org/abs/2505.00263' }],
   },
   {
     name: 'AskReddit Countries Dataset',
@@ -65,11 +82,27 @@ export const DATASETS: Project[] = [
     name: 'MultiSim Benchmark',
     repo: 'XenonMolecule/MultiSim',
     hf: 'MichaelR207/MultiSim',
-    links: [gh('XenonMolecule/MultiSim'), hf('MichaelR207/MultiSim'), { label: 'Paper', url: 'https://aclanthology.org/2023.acl-long.269/' }],
+    links: [
+      gh('XenonMolecule/MultiSim'),
+      hf('MichaelR207/MultiSim'),
+      { label: 'V2', url: 'https://huggingface.co/datasets/MichaelR207/MultiSimV2' },
+      { label: 'Paper', url: 'https://aclanthology.org/2023.acl-long.269/' },
+    ],
+  },
+  {
+    name: 'ReadMe++',
+    repo: 'tareknaous/readme',
+    links: [gh('tareknaous/readme'), { label: 'Paper', url: 'https://aclanthology.org/2024.emnlp-main.682/' }],
   },
   {
     name: 'CAMeL Dataset',
     repo: 'tareknaous/camel',
     links: [gh('tareknaous/camel'), { label: 'Paper', url: 'https://aclanthology.org/2024.acl-long.862/' }],
+  },
+  {
+    name: 'GlobalLies',
+    repo: 'zohaib-khan5040/globallies',
+    selected: false,
+    links: [gh('zohaib-khan5040/globallies'), { label: 'Paper', url: 'https://aclanthology.org/2026.acl-long.695/' }],
   },
 ];
