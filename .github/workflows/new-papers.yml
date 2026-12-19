@@ -1,0 +1,59 @@
+name: Check for new papers
+
+# Weekly: looks up Michael's papers on Semantic Scholar and, if any aren't on the site,
+# opens a pull request with a drafted file for each. Nothing goes live until it's merged.
+# Needs "Allow GitHub Actions to create and approve pull requests" (Settings > Actions > General).
+# Optional: a Semantic Scholar API key as the repository secret S2_API_KEY.
+# Scheduled runs only start once this file is on the default branch; "Run workflow" works any time.
+on:
+  schedule:
+    - cron: '23 15 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Skip if last week's pull request is still open
+        id: open
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          n=$(gh pr list --head papers/new --state open --json number --jq length)
+          echo "count=$n" >> "$GITHUB_OUTPUT"
+          if [ "$n" != "0" ]; then echo "A papers pull request is already open; review that one first."; fi
+
+      - uses: actions/setup-node@v4
+        if: steps.open.outputs.count == '0'
+        with:
+          node-version: 24
+
+      - name: Look for papers that aren't on the site
+        if: steps.open.outputs.count == '0'
+        working-directory: site
+        env:
+          S2_API_KEY: ${{ secrets.S2_API_KEY }}
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          node scripts/papers.mjs check --write --summary "$RUNNER_TEMP/papers.md"
+
+      - name: Open a pull request
+        if: steps.open.outputs.count == '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ -z "$(git status --porcelain site/src/content/publications)" ]; then echo "No new papers."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -C papers/new
+          git add site/src/content/publications
+          git commit -m "Draft papers found on Semantic Scholar"
+          git push --force origin papers/new
+          gh pr create --head papers/new --base "${{ github.event.repository.default_branch }}" \
+            --title "New papers to review" --body-file "$RUNNER_TEMP/papers.md"

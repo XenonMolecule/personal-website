@@ -66,7 +66,10 @@ html:not(.js) .tabs{display:none}
 .news li.hide{display:none}
 time{color:var(--mute);font-size:14px;font-variant-numeric:tabular-nums;padding-top:1px}
 html:not(.js) .news li.hide{display:grid}
-html:not(.js) #news-more{display:none}
+html:not(.js) .mrow{display:none}
+.mrow{display:flex;align-items:center;gap:14px;margin-top:8px}
+.mrow::before,.mrow::after{content:"";flex:1;border-top:1px solid var(--rule)}
+.mrow .more{margin-top:0}
 .nopen .news{max-height:17em;overflow:auto;padding-right:10px;padding-bottom:2.4em;-webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 3em),transparent);mask-image:linear-gradient(to bottom,#000 calc(100% - 3em),transparent)}
 
 /* publications: heading search, chips, lists */
@@ -175,6 +178,7 @@ dialog.mbox::backdrop{background:rgba(18,20,23,.45)}
 .stc{display:inline-flex;align-items:center;gap:4px}
 .stc svg{width:14px;height:14px;fill:currentColor}
 .os-sel .it[data-unsel]{display:none}
+html:not(.js) .os-sel .it[data-unsel]{display:flex}
 
 /* talks: each talk once, places after it; past three, "+N more" */
 .tgrp{padding:6px 0}

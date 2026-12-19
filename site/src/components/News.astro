@@ -9,7 +9,7 @@ const SHOW = 5;
 <div class="prose"><ul class="news">
 {items.map((n, i) => <li class={i >= SHOW ? 'hide' : undefined}><time>{n.date}</time> <span set:html={mdLinks(n.text)} /></li>)}
 </ul>
-{items.length > SHOW && <button class="more" id="news-more" type="button" aria-expanded="false">More</button>}
+{items.length > SHOW && <div class="mrow"><button class="more" id="news-more" type="button" aria-expanded="false">Older news</button></div>}
 </div>
 </section>
 )}

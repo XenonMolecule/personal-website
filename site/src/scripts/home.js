@@ -16,13 +16,13 @@ const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&
   $$('#nav a').forEach((a) => a.addEventListener('click', () => set(false)));
 }
 
-/* News: More opens the rest in a capped, scrolling box */
+/* News: Older news opens the rest in a capped, scrolling box */
 {
   const sec = $('#news'), more = $('#news-more');
   more?.addEventListener('click', () => {
     const open = sec.classList.toggle('nopen');
     $$('.news li', sec).forEach((li, i) => li.classList.toggle('hide', !open && i >= 5));
-    more.textContent = open ? 'Less' : 'More';
+    more.textContent = open ? 'Hide older news' : 'Older news';
     more.setAttribute('aria-expanded', String(open));
   });
 }

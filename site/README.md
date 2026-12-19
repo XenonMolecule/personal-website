@@ -29,3 +29,19 @@ count is left out. `.github/workflows/daily-rebuild.yml` rebuilds the site daily
 build hook is saved as the `NETLIFY_BUILD_HOOK` secret.
 
 Any entry marked `placeholder: true` stops the build, so stand-in text never reaches the live site.
+
+## New papers
+
+- `npm run papers` lists papers on your Semantic Scholar profiles that aren't on the site. It changes nothing.
+- `npm run add-paper -- arXiv:2604.06552` drafts one paper file in `src/content/publications/`. It also accepts
+  an ACL Anthology id (`ACL:2024.acl-long.853`), a DOI, or an arXiv, ACL Anthology or Semantic Scholar URL.
+- `.github/workflows/new-papers.yml` runs the check every Monday and opens a pull request with a drafted
+  file per new paper. Nothing goes live until you merge it.
+
+A drafted file still needs you: equal-contribution marks (`*`), topics, extra links (Code, Slides),
+and `featured: true` plus a figure if it belongs in the Selected view. A wrong venue name, too.
+
+Settings are in `papers.config.json`: which Semantic Scholar author profiles to read, the earliest
+year, and `ignore` (paper ids to skip for good, each with a reason). A paper whose title changed can list
+its old title under `aliases:`, so the check knows it's already on the site.
+Semantic Scholar rate-limits anonymous use; a free API key (as `S2_API_KEY`) helps.

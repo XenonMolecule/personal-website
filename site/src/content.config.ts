@@ -20,6 +20,8 @@ const publications = defineCollection({
     figure: z.string().optional(), // file name in src/assets/figures/
     links: z.array(z.object({ label: z.string(), url: z.string() })).default([]),
     bibtex: z.string(),
+    s2: z.array(z.string()).optional(), // Semantic Scholar ids, so the paper check knows it's on the site
+    aliases: z.array(z.string()).optional(), // older titles the paper check should treat as this paper
     placeholder: z.boolean().optional(), // stand-in entries fail the build
   }),
 });
