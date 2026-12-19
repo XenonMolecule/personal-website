@@ -24,8 +24,9 @@ The site is built with Astro. Run `npm install` once, then:
 Old site addresses redirect to the matching section (`public/_redirects`). Every file from the
 old publication pages is kept at `/publication/<paper>/<file>`.
 
-GitHub stars and Hugging Face likes are looked up when the site builds. If a lookup fails, that
-count is left out. `.github/workflows/daily-rebuild.yml` rebuilds the site daily once a Netlify
+GitHub stars and Hugging Face likes are looked up when the site builds, and each build publishes
+the counts it used at `/stats.json`. If a lookup fails, the build uses the count the live site last
+published there; only if that's missing too is the count left out. `.github/workflows/daily-rebuild.yml` rebuilds the site daily once a Netlify
 build hook is saved as the `NETLIFY_BUILD_HOOK` secret.
 
 Any entry marked `placeholder: true` stops the build, so stand-in text never reaches the live site.
@@ -41,7 +42,12 @@ Any entry marked `placeholder: true` stops the build, so stand-in text never rea
 A drafted file still needs you: equal-contribution marks (`*`), topics, extra links (Code, Slides),
 and `featured: true` plus a figure if it belongs in the Selected view. A wrong venue name, too.
 
+A new paper is only drafted if it shares at least one coauthor with a paper already on the site, which
+keeps out other Michael Ryans' papers; the list of coauthors grows as papers are added. Skipped papers are
+listed in the check's output and pull request. If one is yours (say, all new coauthors), add it with
+`npm run add-paper`, or set `requireSharedCoauthor` to `false`.
+
 Settings are in `papers.config.json`: which Semantic Scholar author profiles to read, the earliest
-year, and `ignore` (paper ids to skip for good, each with a reason). A paper whose title changed can list
+year, `requireSharedCoauthor`, and `ignore` (paper ids to skip for good, each with a reason). A paper whose title changed can list
 its old title under `aliases:`, so the check knows it's already on the site.
 Semantic Scholar rate-limits anonymous use; a free API key (as `S2_API_KEY`) helps.

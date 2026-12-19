@@ -14,9 +14,9 @@ authors:
 - Diyi Yang
 year: 2026
 date: '2026-01-19'
-venue: Preprint
-venueShort: Preprint
-venueFull: arXiv preprint
+venue: COLM 2026
+venueShort: COLM
+venueFull: Conference on Language Modeling (COLM 2026)
 topics: []
 links:
 - label: PDF
@@ -24,7 +24,7 @@ links:
 - label: Website
   url: https://cooperbench.com
 bibtex: |
-  @misc{khatua2026cooperbench,
+  @inproceedings{khatua2026cooperbench,
       title = "CooperBench: Why Coding Agents Cannot be Your Teammates Yet",
       author = "Khatua, Arpandeep and
         Zhu, Hao and
@@ -37,6 +37,7 @@ bibtex: |
         Ryan, Michael J. and
         Pei, Jiaxin and
         Yang, Diyi",
+      booktitle = "Conference on Language Modeling (COLM)",
       year = "2026",
       eprint = "2601.13295",
       archivePrefix = "arXiv",

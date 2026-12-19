@@ -78,6 +78,37 @@ const keysOf = (p) => {
   ].filter(Boolean);
 };
 
+// Coauthors. A paper by another Michael Ryan almost never shares a coauthor with Michael's own
+// papers, so a new paper must share at least one with a paper already on the site (set
+// "requireSharedCoauthor": false in papers.config.json to turn this off). The list grows by itself
+// as papers are added. Names are compared loosely: accents, initials and punctuation are ignored.
+const nameParts = (n) => (n || '').normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/\*/g, '')
+  .toLowerCase().replace(/[^a-z\s-]/g, ' ').split(/[\s-]+/).filter(Boolean);
+const nameKeys = (n) => {
+  const w = nameParts(n);
+  if (w.length < 2) return [];
+  const first = w[0], last = w[w.length - 1];
+  return [w.join(' '), `${first[0]} ${last}`];
+};
+const isMeName = (n) => { const w = nameParts(n); return w.length > 1 && w[0][0] === 'm' && w[w.length - 1] === 'ryan'; };
+function knownCoauthors(site) {
+  const names = new Map(); // key -> name as written on the site
+  for (const p of site) for (const a of p.authors || []) {
+    if (isMeName(a)) continue;
+    for (const k of nameKeys(a)) if (!names.has(k)) names.set(k, a.replace(/\*/g, '').trim());
+  }
+  return names;
+}
+function sharedCoauthors(group, known) {
+  const hits = new Set();
+  for (const p of group) for (const a of p.authors || []) {
+    if (isMeName(a.name)) continue;
+    const k = nameKeys(a.name).find((key) => known.has(key));
+    if (k) hits.add(known.get(k));
+  }
+  return [...hits];
+}
+
 // What's already on the site: ids found in each paper file, plus its title.
 function sitePapers() {
   return readdirSync(PUBS).filter((f) => f.endsWith('.md')).map((f) => {
@@ -94,7 +125,7 @@ function sitePapers() {
       if (norm(t)) keys.add('t:' + norm(t));
       if (shortName(t)) keys.add('n:' + shortName(t));
     }
-    return { file: f, title: fm.title, venue: fm.venue, keys, slug: f.replace(/\.md$/, '') };
+    return { file: f, title: fm.title, venue: fm.venue, authors: fm.authors || [], keys, slug: f.replace(/\.md$/, '') };
   });
 }
 
@@ -277,7 +308,8 @@ async function check() {
   const fields = new Set(CONFIG.fieldsOfStudy || []);
   const relevant = [...all.values()].filter((p) => !CONFIG.ignore?.[p.paperId]);
   const groups = groupVersions(relevant);
-  const fresh = [], updates = [];
+  const fresh = [], updates = [], skipped = [];
+  const known = knownCoauthors(site);
   for (const g of groups) {
     const onSite = g.map((p) => keysOf(p).map((k) => siteKeys.get(k)).find(Boolean)).find(Boolean);
     if (onSite) {
@@ -287,36 +319,45 @@ async function check() {
     }
     if (!g.some((p) => p.year && p.year >= CONFIG.minYear)) continue;
     if (fields.size && !g.some((p) => !p.fieldsOfStudy || p.fieldsOfStudy.some((f) => fields.has(f)))) continue;
-    fresh.push(g);
+    const shared = sharedCoauthors(g, known);
+    if (CONFIG.requireSharedCoauthor !== false && !shared.length) {
+      skipped.push({ title: pickMain(g).title, ids: g.map((p) => p.paperId) });
+      continue;
+    }
+    fresh.push({ g, shared });
   }
   const taken = new Set(site.map((p) => p.slug));
   const drafts = [];
-  for (const g of fresh) drafts.push(await draft(g, taken));
+  for (const { g, shared } of fresh) drafts.push({ ...(await draft(g, taken)), shared });
   for (const d of drafts) {
     console.log(`NEW  ${d.title}  [${d.venue}]  -> ${d.slug}.md`);
+    if (d.shared.length) console.log(`       coauthors also on the site: ${d.shared.join(', ')}`);
     for (const n of d.notes) console.log(`       check: ${n}`);
     for (const x of d.versions) console.log(`       s2 ${x.paperId}  ${x.year ?? '----'}  ${x.venue || '(no venue)'}`);
   }
   for (const u of updates) console.log('UPDATE ' + u.replace(/\*\*|`/g, ''));
+  for (const x of skipped) console.log(`SKIP ${x.title}  (no coauthors in common with the site's papers; if it is yours, add it with npm run add-paper)`);
   if (!drafts.length && !updates.length) console.log('Nothing new: every matching paper on Semantic Scholar is already on the site.');
   if (write) {
     for (const d of drafts) writeFileSync(join(PUBS, d.slug + '.md'), d.text);
     const summary = arg('--summary');
-    if (summary) writeFileSync(summary, prBody(drafts, updates));
+    if (summary) writeFileSync(summary, prBody(drafts, updates, skipped));
   }
 }
 
-function prBody(drafts, updates) {
+function prBody(drafts, updates, skipped = []) {
   const out = ['The weekly paper check found papers on Semantic Scholar that are not on the site yet. Each one has a drafted file; nothing goes live until this pull request is merged.', ''];
   if (drafts.length) {
     out.push('**New papers**', '');
     for (const d of drafts) {
       out.push(`- **${d.title}** (${d.venue}): \`site/src/content/publications/${d.slug}.md\``);
+      if (d.shared?.length) out.push(`  - Coauthors also on the site: ${d.shared.join(', ')}`);
       for (const n of d.notes) out.push(`  - Check: ${n}`);
     }
     out.push('');
   }
   if (updates.length) out.push('**Papers on the site whose venue may have changed** (not edited here)', '', ...updates.map((u) => `- ${u}`), '');
+  if (skipped.length) out.push('**Skipped: no coauthors in common with the papers on the site** (probably another Michael Ryan; if one is yours, add it with `npm run add-paper`)', '', ...skipped.map((x) => `- ${x.title}`), '');
   out.push(
     '**Before merging**, for each new file: check the authors (mark equal contribution with `*`), the venue, and the links; pick topics; set `featured: true` and add a figure if it belongs in the Selected view.',
     '',

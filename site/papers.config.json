@@ -1,6 +1,14 @@
 {
-  "semanticScholarAuthorIds": ["2346983543", "2072630251", "2307018251", "2282598077"],
+  "semanticScholarAuthorIds": [
+    "2346983543",
+    "2072630251",
+    "2307018251"
+  ],
   "minYear": 2023,
-  "fieldsOfStudy": ["Computer Science", "Linguistics"],
+  "fieldsOfStudy": [
+    "Computer Science",
+    "Linguistics"
+  ],
+  "requireSharedCoauthor": true,
   "ignore": {}
 }

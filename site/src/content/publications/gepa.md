@@ -29,29 +29,15 @@ links:
 - label: PDF
   url: https://arxiv.org/pdf/2507.19457
 bibtex: |
-  @misc{agrawal2025gepa,
-      title = "GEPA: Reflective Prompt Evolution Can Outperform Reinforcement Learning",
-      author = "Agrawal, Lakshya A and
-        Tan, Shangyin and
-        Soylu, Dilara and
-        Ziems, Noah and
-        Khare, Rishi and
-        Opsahl-Ong, Krista and
-        Singhvi, Arnav and
-        Shandilya, Herumb and
-        Ryan, Michael J. and
-        Jiang, Meng and
-        Potts, Christopher and
-        Sen, Koushik and
-        Dimakis, Alexandros G. and
-        Stoica, Ion and
-        Klein, Dan and
-        Zaharia, Matei and
-        Khattab, Omar",
-      year = "2025",
-      eprint = "2507.19457",
-      archivePrefix = "arXiv",
-      url = "https://arxiv.org/abs/2507.19457"
+  @inproceedings{ICLR2026_0e9e708b,
+   author = {Agrawal, Lakshya A and Tan, Shangyin and Soylu, Dilara and Ziems, Noah and Khare, Rishi and Opsahl-Ong, Krista and Singhvi, Arnav and Shandilya, Herumb and Ryan, Michael J and Jiang, Meng and Potts, Christopher and Sen, Koushik and Dimakis, Alex and Stoica, Ion and Klein, Dan and Zaharia, Matei and Khattab, Omar},
+   booktitle = {International Conference on Learning Representations},
+   editor = {C. Vondrick and B. Hariharan and C. Raffel and L. Pinto and D. Yang and A. Faust},
+   pages = {8479--8565},
+   title = {GEPA: Reflective Prompt Evolution Can Outperform Reinforcement Learning},
+   url = {https://proceedings.iclr.cc/paper_files/paper/2026/file/0e9e708b6f48e14fd0ac29e167413f76-Paper-Conference.pdf},
+   volume = {2026},
+   year = {2026}
   }
 ---
 
