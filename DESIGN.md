@@ -51,7 +51,7 @@ Full reactions to the 47 sites: https://claude.ai/artifact/15NU8t6Wy5GcbTQXHYqim
 | Stars and likes | Fetched from the GitHub and Hugging Face APIs at build time, with a daily rebuild to keep them fresh. Visitors' browsers never call those APIs. Shown as 39.6k above 1,000. (2026-12-18) |
 | Talks | Each talk once, with the places it was given listed after it, newest first, separated by dots. After three places the rest fold into a "+N more" button that opens that talk's list (on desktop and phones). On phones: place names are cut at a colon ("The Digitalist Papers"), and the places line is smaller and grey. Dates never split across lines; a wrapped line never starts with a dot. More appears once there are over three different talks. (2026-12-18) |
 | Teaching | One entry per course, each time Michael taught it listed under it. (2026-12-18) |
-| Service | One line per role, listing venues with years, newest first (Reviewer now; Area Chair and Program Chair get their own lines above it once they exist). Other service on its own lines with years. (2026-12-18) Reviewer: ACL 2026, ICLR 2026 (added 2026-12-19), EMNLP 2025, ACL 2025 SRW, TSAR 2024 @ EMNLP. |
+| Service | One line per role, listing venues with years, newest first (Reviewer now; Area Chair and Program Chair get their own lines above it once they exist). Other service on its own lines with years. (2026-12-18) Reviewer: ICLR 2027 (added 2026-12-19), ACL 2026, EMNLP 2025, ACL 2025 SRW, TSAR 2024 @ EMNLP. |
 | Section headings | A thin rule under each heading. (2026-12-18) |
 | Links in bio and news | Cardinal, underlined on hover. (2026-12-18) |
 | Footer | One line: "Last updated December 2026" on the left; Email, Scholar, GitHub and Twitter icons on the right. No copyright line. (2026-12-18) |

@@ -2,7 +2,7 @@
 // Area Chair or Program Chair go above Reviewer once they exist.
 
 export const ROLES: [role: string, venues: string[]][] = [
-  ['Reviewer', ['ACL 2026', 'ICLR 2026', 'EMNLP 2025', 'ACL 2025 SRW', 'TSAR 2024 @ EMNLP']],
+  ['Reviewer', ['ICLR 2027', 'ACL 2026', 'EMNLP 2025', 'ACL 2025 SRW', 'TSAR 2024 @ EMNLP']],
 ];
 
 export const OTHER_SERVICE: [what: string, years: string][] = [
