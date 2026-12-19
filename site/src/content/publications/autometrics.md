@@ -12,7 +12,8 @@ date: '2025-12-19'
 venue: ICLR 2026
 venueShort: ICLR
 venueFull: International Conference on Learning Representations (ICLR 2026)
-topics: []
+topics:
+- Open Source
 links:
 - label: PDF
   url: https://arxiv.org/pdf/2512.17267
