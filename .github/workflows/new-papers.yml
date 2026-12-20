@@ -40,7 +40,7 @@ jobs:
         env:
           S2_API_KEY: ${{ secrets.S2_API_KEY }}
         run: |
-          npm ci --ignore-scripts --no-audit --no-fund
+          npm install --no-save --ignore-scripts --no-audit --no-fund
           node scripts/papers.mjs check --write --summary "$RUNNER_TEMP/papers.md"
 
       - name: Open a pull request
