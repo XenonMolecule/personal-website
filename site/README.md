@@ -19,7 +19,8 @@ The site is built with Astro. Run `npm install` once, then:
 | Teaching | `src/data/teaching.ts` |
 | Service | `src/data/service.ts` |
 | Photo | `src/assets/photo.jpg` |
-| PDFs, CV | `public/` (served at the same path, e.g. `public/uploads/cv.pdf` is `/uploads/cv.pdf`) |
+| CV | on Overleaf; `npm run cv` updates `public/uploads/cv.pdf` (see below) |
+| Other PDFs | `public/` (served at the same path, e.g. `public/uploads/resume.pdf` is `/uploads/resume.pdf`) |
 
 Old site addresses redirect to the matching section (`public/_redirects`). Every file from the
 old publication pages is kept at `/publication/<paper>/<file>`.
@@ -31,13 +32,49 @@ build hook is saved as the `NETLIFY_BUILD_HOOK` secret.
 
 Any entry marked `placeholder: true` stops the build, so stand-in text never reaches the live site.
 
+## CV
+
+The CV's source is a private Overleaf project, cloned with Overleaf's Git integration into `cv/` at the top
+of the repo. This repo ignores that folder, so the source never becomes public and nobody can change it
+from here.
+
+`.github/workflows/cv.yml` keeps the CV in step with the site and with Overleaf:
+
+- A paper on the site that isn't on the CV is added to it (`scripts/cv-sync.mjs`), and the change is pushed
+  to Overleaf. A CV entry still labeled ARXIV gets its venue once the site has one. Existing entries are
+  never rewritten, so edits made on Overleaf stay.
+- The CV's publications run newest first by when each paper came out: the conference's date, or a
+  preprint's own date. Conference dates are under `venueDates` in `papers.config.json`; when a paper gets a
+  venue that isn't listed there yet, add its date (the sync notes any that are missing).
+  `node scripts/cv-sync.mjs --reorder` re-sorts the whole list.
+- When the Overleaf project changes, the CV is rebuilt and `public/uploads/cv.pdf` is updated, which
+  redeploys the site.
+- It runs when papers change on `main`, daily, and on demand ("Run workflow", or `gh workflow run cv.yml`).
+  It needs the repository secrets `OVERLEAF_PROJECT_ID` and `OVERLEAF_TOKEN`. Overleaf Git tokens expire
+  after a year; the workflow fails (and GitHub emails you) until a new one is saved.
+
+Locally:
+
+- `npm run cv` builds a preview of `cv/` and opens it.
+- `node scripts/cv-sync.mjs --dry-run` lists what the sync would add.
+- Edits in `cv/` go to Overleaf with `git commit` and `git push` inside `cv/`.
+- To set up `cv/` on another computer: `git clone <the Git address from Overleaf's menu> cv`, signing in
+  with the username `git` and an Overleaf Git token as the password.
+
+## Last updated
+
+The footer's date (`lastUpdated` in `src/data/site.ts`) and the CV's (`\lastupdated` near the top of
+`main.tex`) move only when something changes, never on a rebuild. Adding a paper moves both automatically;
+after another change worth noting, move them by hand.
+
 ## New papers
 
 - `npm run papers` lists papers on your Semantic Scholar profiles that aren't on the site. It changes nothing.
 - `npm run add-paper -- arXiv:2604.06552` drafts one paper file in `src/content/publications/`. It also accepts
   an ACL Anthology id (`ACL:2024.acl-long.853`), a DOI, or an arXiv, ACL Anthology or Semantic Scholar URL.
 - `.github/workflows/new-papers.yml` runs the check every Monday and opens a pull request with a drafted
-  file per new paper. Nothing goes live until you merge it.
+  file per new paper, asking you to review it (GitHub emails you). Nothing goes live until you merge it;
+  merging also adds the papers to the CV.
 
 A drafted file still needs you: equal-contribution marks (`*`), topics, extra links (Code, Slides),
 and `featured: true` plus a figure if it belongs in the Selected view. A wrong venue name, too.
@@ -48,6 +85,7 @@ listed in the check's output and pull request. If one is yours (say, all new coa
 `npm run add-paper`, or set `requireSharedCoauthor` to `false`.
 
 Settings are in `papers.config.json`: which Semantic Scholar author profiles to read, the earliest
-year, `requireSharedCoauthor`, and `ignore` (paper ids to skip for good, each with a reason). A paper whose title changed can list
+year, `requireSharedCoauthor`, `ignore` (paper ids to skip for good, each with a reason), and `venueDates`
+(when each conference took place, which orders the CV). A paper whose title changed can list
 its old title under `aliases:`, so the check knows it's already on the site.
 Semantic Scholar rate-limits anonymous use; a free API key (as `S2_API_KEY`) helps.

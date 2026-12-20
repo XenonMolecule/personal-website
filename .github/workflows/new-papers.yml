@@ -55,5 +55,8 @@ jobs:
           git add site/src/content/publications
           git commit -m "Draft papers found on Semantic Scholar"
           git push --force origin papers/new
+          printf '\n---\nMerging also adds these papers to your CV, on Overleaf and in the PDF on the site, and moves the "Last updated" date on both.\n' >> "$RUNNER_TEMP/papers.md"
+          # Asking the owner to review sends them an email (with GitHub's default notification settings).
           gh pr create --head papers/new --base "${{ github.event.repository.default_branch }}" \
-            --title "New papers to review" --body-file "$RUNNER_TEMP/papers.md"
+            --title "New papers to review" --body-file "$RUNNER_TEMP/papers.md" \
+            --reviewer "${{ github.repository_owner }}"

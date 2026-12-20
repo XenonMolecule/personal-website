@@ -8,6 +8,9 @@ export const SITE = {
   // The snippet under the title in search results, and the text in link previews (aim for under ~155 characters).
   description:
     'Stanford PhD student and Knight-Hennessy Scholar working on open-source, human-centered AI. Core contributor to DSPy and the Marin Project.',
+  // The footer's "Last updated" month. Rebuilds don't change it: move it after a change worth noting.
+  // .github/workflows/cv.yml moves it when a new paper is added.
+  lastUpdated: '2026-12-19',
 };
 
 // The row at the end of the bio. The footer repeats all but the CV.

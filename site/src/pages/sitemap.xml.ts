@@ -1,13 +1,15 @@
 // /sitemap.xml for search engines. The site is one page; the CV is listed too.
+// The page's lastmod is the footer's "Last updated" date, so daily rebuilds don't change it.
 import type { APIRoute } from 'astro';
+import { SITE } from '../data/site';
 
 export const GET: APIRoute = ({ site }) => {
-  const today = new Date().toISOString().slice(0, 10);
-  const urls = ['/', '/uploads/cv.pdf'].map((p) => new URL(p, site).href);
+  const url = (p: string) => new URL(p, site).href;
   const body = [
     '<?xml version="1.0" encoding="UTF-8"?>',
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
-    ...urls.map((u) => `  <url><loc>${u}</loc><lastmod>${today}</lastmod></url>`),
+    `  <url><loc>${url('/')}</loc><lastmod>${SITE.lastUpdated}</lastmod></url>`,
+    `  <url><loc>${url('/uploads/cv.pdf')}</loc></url>`,
     '</urlset>',
     '',
   ].join('\n');

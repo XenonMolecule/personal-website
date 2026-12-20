@@ -7,7 +7,8 @@
     "build": "astro build",
     "preview": "astro preview",
     "papers": "node scripts/papers.mjs check",
-    "add-paper": "node scripts/papers.mjs add"
+    "add-paper": "node scripts/papers.mjs add",
+    "cv": "sh scripts/cv.sh"
   },
   "dependencies": {
     "@fontsource/libre-caslon-text": "^5.3.1",

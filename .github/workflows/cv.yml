@@ -1,0 +1,128 @@
+name: Sync the CV
+
+# Keeps the CV in step with the site and with its Overleaf project:
+# - a paper on the site that isn't on the CV is added to it (site/scripts/cv-sync.mjs), and the
+#   change is pushed to Overleaf;
+# - whenever the Overleaf project has changed, the CV is rebuilt and site/public/uploads/cv.pdf
+#   is updated, which redeploys the site.
+# Adding a paper also moves the "Last updated" date on the site and on the CV. Nothing else here does.
+#
+# Runs when papers change on main, daily, and on demand ("Run workflow").
+# Needs two repository secrets: OVERLEAF_PROJECT_ID (the id at the end of the project's address)
+# and OVERLEAF_TOKEN (Overleaf > Account settings > Git integration; tokens expire after a year).
+on:
+  push:
+    branches: [main]
+    paths: ['site/src/content/publications/**']
+  schedule:
+    - cron: '41 9 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: cv
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    env:
+      OVERLEAF_TOKEN: ${{ secrets.OVERLEAF_TOKEN }}
+      OVERLEAF_PROJECT_ID: ${{ secrets.OVERLEAF_PROJECT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Move the site's date if this push added a paper
+        if: github.event_name == 'push'
+        run: |
+          added=$(git diff --diff-filter=A --name-only "${{ github.event.before }}" "${{ github.sha }}" -- site/src/content/publications | wc -l)
+          if [ "$added" -gt 0 ]; then
+            sed -i -E "s/(lastUpdated: ')[0-9-]+(')/\1$(TZ=America/Los_Angeles date +%F)\2/" site/src/data/site.ts
+          fi
+
+      - name: Check for the Overleaf secrets
+        id: ready
+        run: |
+          if [ -n "$OVERLEAF_TOKEN" ] && [ -n "$OVERLEAF_PROJECT_ID" ]; then
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "OVERLEAF_TOKEN and OVERLEAF_PROJECT_ID aren't both set, so the CV is skipped."
+          fi
+
+      - name: Clone the CV from Overleaf
+        if: steps.ready.outputs.ok
+        run: |
+          # git asks this helper for the token, so it's never written to disk.
+          git config --global credential.https://git.overleaf.com.helper \
+            '!f() { echo username=git; echo "password=${OVERLEAF_TOKEN}"; }; f'
+          git clone --quiet "https://git.overleaf.com/${OVERLEAF_PROJECT_ID}" cv
+          echo '.build/' >> cv/.git/info/exclude
+          git -C cv config user.name "github-actions[bot]"
+          git -C cv config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+      - uses: actions/setup-node@v4
+        if: steps.ready.outputs.ok
+        with:
+          node-version: 24
+
+      - name: Add the site's new papers to the CV
+        if: steps.ready.outputs.ok
+        working-directory: site
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          node scripts/cv-sync.mjs ../cv/main.tex --summary "$RUNNER_TEMP/cv-changes.txt"
+          if [ -s "$RUNNER_TEMP/cv-changes.txt" ]; then
+            git -C ../cv commit --quiet -am "Add papers from michryan.com" -m "$(cat "$RUNNER_TEMP/cv-changes.txt")"
+          fi
+
+      - name: Build the CV if it changed
+        id: build
+        if: steps.ready.outputs.ok
+        run: |
+          src=$(git -C cv rev-parse HEAD)
+          if [ "$src" = "$(cat site/cv-source-commit.txt 2>/dev/null)" ] && [ "${{ github.event_name }}" != workflow_dispatch ]; then
+            echo "The CV hasn't changed since it was last published."
+            exit 0
+          fi
+          # The source's commit time stands in for the build time, so the same source gives the same PDF.
+          if ! docker run --rm -v "$PWD/cv:/cv" -w /cv \
+              -e SOURCE_DATE_EPOCH="$(git -C cv log -1 --format=%ct)" -e FORCE_SOURCE_DATE=1 texlive/texlive:latest \
+              latexmk -pdf -interaction=nonstopmode -halt-on-error -outdir=.build main.tex > build.log 2>&1; then
+            echo "The CV didn't build, so nothing was sent to Overleaf or published:"
+            grep -A3 '^!' cv/.build/main.log || tail -30 build.log
+            exit 1
+          fi
+          echo "source=$src" >> "$GITHUB_OUTPUT"
+
+      - name: Send the CV changes to Overleaf
+        if: steps.build.outputs.source
+        run: |
+          if [ "$(git -C cv rev-list --count '@{u}..HEAD')" -gt 0 ]; then
+            git -C cv push --quiet origin HEAD || { git -C cv pull --quiet --rebase && git -C cv push --quiet origin HEAD; }
+          fi
+
+      - name: Publish
+        run: |
+          if [ -n "${{ steps.build.outputs.source }}" ]; then
+            cp cv/.build/main.pdf site/public/uploads/cv.pdf
+            echo "${{ steps.build.outputs.source }}" > site/cv-source-commit.txt
+          fi
+          for f in site/public/uploads/cv.pdf site/cv-source-commit.txt site/src/data/site.ts; do
+            if [ -e "$f" ]; then git add "$f"; fi
+          done
+          if git diff --cached --quiet; then echo "Nothing to publish."; exit 0; fi
+          cv=$(git diff --cached --quiet -- site/public/uploads/cv.pdf || echo c)
+          date=$(git diff --cached --quiet -- site/src/data/site.ts || echo d)
+          case "$cv$date" in
+            cd) msg="Update the CV and the site's last-updated date" ;;
+            d) msg="Move the site's last-updated date" ;;
+            *) msg="Update the CV" ;;
+          esac
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit --quiet -m "$msg" -m "$(cat "$RUNNER_TEMP/cv-changes.txt" 2>/dev/null)"
+          git push --quiet origin HEAD:main || { git pull --quiet --rebase origin main && git push --quiet origin HEAD:main; }

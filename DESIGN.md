@@ -104,6 +104,17 @@ Layout locked 2026-12-17 from the layout sandbox (https://claude.ai/artifact/JEW
 
 - SEO (2026-12-19): `robots.txt` and `/sitemap.xml`; the photo as the link-preview image (`og:image`); a schema.org Person record (name, Stanford, Georgia Tech, and the Scholar, GitHub and Twitter links as `sameAs`); the name in the top bar is the homepage's `h1` (looks the same); a 96px favicon (Google wants multiples of 48px) and `/favicon.ico`; the netlify.app address redirects to michryan.com. The 404 page stays `noindex`, and Netlify already marks deploy previews `noindex`. Page title "Michael Ryan · Stanford" and search snippet "Stanford PhD student and Knight-Hennessy Scholar working on open-source, human-centered AI. Core contributor to DSPy and the Marin Project." (Michael approved, 2026-12-19); both live in `site/src/data/site.ts`.
 
+## CV (2026-12-19)
+
+- The CV's source is a private Overleaf project, cloned into `cv/` (ignored by this repo). Michael wants nobody else able to change it, so the source isn't in the public repo; only the PDF is.
+- Not a git submodule: Netlify fetches submodules on every deploy, can only authenticate to private ones over SSH, and Overleaf's git takes only a token over HTTPS, so deploys would fail.
+- `.github/workflows/cv.yml` adds the site's new papers to the CV (`site/scripts/cv-sync.mjs`), pushes that to Overleaf, and rebuilds `site/public/uploads/cv.pdf` whenever Overleaf changes. The flow Michael asked for: the weekly check opens a pull request and requests his review (GitHub emails him), he merges it if the papers are his, and the paper goes onto the site, onto the CV on Overleaf, and into the CV PDF.
+- The sync only adds entries and fills in a venue for entries labeled ARXIV; it never rewrites one, so edits on Overleaf stay.
+- Publication order (Michael, 2026-12-19): newest first by when each paper came out, the conference's date for conference papers and the arXiv date for preprints, so preprints and conferences mix within a year. Conference dates are in `venueDates` in `site/papers.config.json` (start dates from each conference's site: EACL Mar 24, CHI Apr 13, ICLR Apr 23, ACL Jul 2, COLM Oct 6, 2026). New papers are placed by date, and a preprint that gets a venue moves to the conference's date. The CV was re-sorted once this way; papers from the same conference keep their order. Entries copy the CV's style ("MJ Ryan" in bold, initials, arXiv and ACL Anthology landing pages). Author lists over 20 show the first three, Michael, and the last two.
+- The CV lists only work that's mainly Michael's (2026-12-19): its Open Source section has Atlantic-CC added, but not Marin, the DSPy repo or GlobalLies, which the site lists.
+- First sync (2026-12-19): the six 2026 papers added, CooperBench's venue set to COLM 2026, the AudioJudge link fixed, ReadMe++ given its published title, plus the SAC Highlight Award, CS329Z (Instructor and Co-Creator) and ICLR 2027 reviewing.
+- "Last updated" (Michael, 2026-12-19): the dates on the site and the CV move only when something changes, never on a rebuild. Adding a paper moves both automatically; other changes worth noting move them by hand. The site's date is `lastUpdated` in `site/src/data/site.ts` (it used to come from the latest commit, so a README edit moved it). The CV's is `\lastupdated` in `main.tex`; Overleaf's git commits carry the time they were fetched, not edited, so they can't supply it.
+
 ## Still open
 
 - [ ] Clean up the Semantic Scholar profiles (claim 2346983543, move papers into it, take EnronQA out of 2282598077), then trim `papers.config.json` to the one profile (2282598077 is already out of it)
@@ -115,7 +126,7 @@ Layout locked 2026-12-17 from the layout sandbox (https://claude.ai/artifact/JEW
 - [x] Abstracts for AutoMetrics and CooperBench, taken from their arXiv pages (2026-12-19)
 - [ ] DSPy's [Paper] link in Open Source goes to the MIPRO paper; change it if the original DSPy paper or dspy.ai fits better
 - [ ] DiVA's Video link still points to a post on X
-- [ ] The CV's AudioJudge link points to GEPA's arXiv page (arXiv 2507.19457); the site uses AudioJudge's own (2507.12705)
+- [x] The CV's AudioJudge link pointed to GEPA's arXiv page; fixed in the CV (2026-12-19)
 - [x] "Ella Li" stays on the site for Mind the Gap and DiVA: her official name is Minzhi Li (kept in the BibTeX) but she goes by Ella (Michael, 2026-12-19)
 - [ ] Minor details Michael is listing
 - [ ] Favicon (the old "M" icon is used for now), and the link preview image for social shares

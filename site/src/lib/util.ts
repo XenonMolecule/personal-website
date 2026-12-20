@@ -1,4 +1,4 @@
-import { execSync } from 'node:child_process';
+import { SITE } from '../data/site';
 
 export const esc = (s: unknown) =>
   String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
@@ -18,12 +18,8 @@ export function realOnly<T>(name: string, items: T[]): T[] {
   return items;
 }
 
-// "December 2026", from the latest commit; falls back to today outside a git checkout.
+// "December 2026", from SITE.lastUpdated.
 export function lastUpdated(): string {
-  let d = new Date();
-  try {
-    const iso = execSync('git log -1 --format=%cI', { stdio: ['ignore', 'pipe', 'ignore'] }).toString().trim();
-    if (iso) d = new Date(iso);
-  } catch {}
-  return d.toLocaleString('en-US', { month: 'long', year: 'numeric', timeZone: 'America/Los_Angeles' });
+  const [y, m] = SITE.lastUpdated.split('-').map(Number);
+  return new Date(Date.UTC(y, m - 1, 15)).toLocaleString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' });
 }
