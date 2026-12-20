@@ -8,6 +8,9 @@ on:
     - cron: '17 9 * * *'
   workflow_dispatch:
 
+# It only calls the build hook, so it gets no access to the repository.
+permissions: {}
+
 jobs:
   rebuild:
     runs-on: ubuntu-latest
