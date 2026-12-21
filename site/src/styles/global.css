@@ -3,7 +3,7 @@
   --bg:#fff;--ink:#1b1c1e;--head:#141414;--text2:#3d4045;--mute:#6b6f75;--mute2:#5a5e64;--nav:#4a4d52;
   --rule:#e6e7e9;--rule2:#eeeff1;--field:#fff;--fieldline:#d6d8dc;--accent:#8C1515;--onaccent:#fff;
   --brk:#9a9ea4;--shade:rgba(0,0,0,.04);--imgline:#e6e7e9;
-  --serif:"Libre Caslon Text",Georgia,serif;--sans:"Public Sans",system-ui,sans-serif;
+  --serif:var(--font-caslon);--sans:var(--font-public-sans);
   color-scheme:light;
 }
 *,*::before,*::after{box-sizing:border-box;min-width:0}
